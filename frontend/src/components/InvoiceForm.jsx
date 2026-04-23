@@ -446,8 +446,8 @@ export default function InvoiceForm({ invoice, onClose }) {
           </button>
         </section>
 
-        {/* Footer Actions */}
-        <div className={`flex gap-2 pt-4 ${isEdit ? 'justify-end' : 'justify-between'}`}>
+        {/* Footer Actions - Desktop layout */}
+        <div className={`hidden md:flex gap-2 pt-4 ${isEdit ? 'justify-end' : 'justify-between'}`}>
           {!isEdit && (
             <button type="button" onClick={onClose} className="btn-secondary">
               Discard
@@ -478,6 +478,43 @@ export default function InvoiceForm({ invoice, onClose }) {
               {isEdit ? 'Save Changes' : 'Save & Send'}
             </button>
           </div>
+        </div>
+
+        {/* Mobile spacer to avoid fixed footer overlap */}
+        <div className="md:hidden h-24" />
+      </div>
+
+      {/* Mobile Fixed Footer */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-dark-2 dark:bg-dark-2 border-t border-dark-3 p-4 flex gap-2 z-40">
+        {!isEdit && (
+          <button type="button" onClick={onClose} className="btn-secondary flex-1 text-xs py-3">
+            Discard
+          </button>
+        )}
+        <div className={`flex gap-2 ${isEdit ? 'w-full' : 'flex-1'}`}>
+          {!isEdit && (
+            <button
+              type="button"
+              onClick={() => handleSubmit('draft')}
+              disabled={submitting}
+              className="btn-dark flex-1 text-xs py-3"
+            >
+              Save as Draft
+            </button>
+          )}
+          {isEdit && (
+            <button type="button" onClick={onClose} className="btn-secondary flex-1 text-xs py-3">
+              Cancel
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => handleSubmit(isEdit ? (invoice.status === 'draft' ? 'pending' : invoice.status) : 'pending')}
+            disabled={submitting}
+            className="btn-primary flex-1 text-xs py-3"
+          >
+            {isEdit ? 'Save Changes' : 'Save & Send'}
+          </button>
         </div>
       </div>
     </>

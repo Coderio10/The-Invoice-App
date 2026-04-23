@@ -124,7 +124,7 @@
   @media (max-width: 768px) {
     .drawer {
       @apply top-[72px];
-      padding: 32px 24px;
+      padding: 32px 24px 120px 24px;
     }
   }
 

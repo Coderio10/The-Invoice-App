@@ -205,6 +205,45 @@ export default function InvoiceDetail() {
         </div>
         </div>
       </div>
+
+      {/* Mobile action buttons - fixed at bottom */}
+      <div className="fixed md:hidden bottom-0 left-0 right-0 bg-dark-2 dark:bg-dark-2 border-t border-dark-3 p-4 flex gap-2 justify-center z-40">
+        <button
+          onClick={() => setShowEdit(true)}
+          className="btn-secondary flex-1 text-xs px-4 py-3"
+          aria-label="Edit invoice"
+        >
+          Edit
+        </button>
+        <button
+          onClick={() => setShowDelete(true)}
+          className="btn-danger flex-1 text-xs px-4 py-3"
+          aria-label="Delete invoice"
+        >
+          Delete
+        </button>
+        {invoice.status !== 'paid' && invoice.status !== 'draft' && (
+          <button
+            onClick={handleMarkPaid}
+            className="btn-primary flex-1 text-xs px-4 py-3"
+            aria-label="Mark invoice as paid"
+          >
+            Mark as Paid
+          </button>
+        )}
+        {invoice.status === 'draft' && (
+          <button
+            onClick={() => setShowEdit(true)}
+            className="btn-primary flex-1 text-xs px-4 py-3"
+            aria-label="Edit and send draft invoice"
+          >
+            Edit &amp; Send
+          </button>
+        )}
+      </div>
+      {/* Add padding to prevent content overlap with fixed buttons on mobile */}
+      <div className="md:hidden h-24" />
+
       {showDelete && (
         <DeleteModal
           invoiceId={invoice.id}
