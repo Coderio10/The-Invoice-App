@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'League Spartan', sans-serif;
+    @apply bg-light-1 dark:bg-dark-1 text-dark-5 dark:text-white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  input, select, textarea {
+    font-family: 'League Spartan', sans-serif;
+  }
+}
+
+@layer components {
+  .sidebar {
+    @apply fixed left-0 top-0 h-full w-[80px] bg-dark-3 dark:bg-dark-3 z-50 flex flex-col items-center justify-between rounded-r-3xl overflow-hidden;
+  }
+
+  /* Mobile (320px - 767px) */
+  @media (max-width: 767px) {
+    .sidebar {
+      @apply fixed left-0 top-0 w-full h-[72px] flex-row rounded-none rounded-b-3xl;
+    }
+
+    .main-content {
+      @apply ml-0 pt-[88px] pb-8 px-4;
+    }
+  }
+
+  /* Tablet (768px - 1023px) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .sidebar {
+      @apply fixed left-0 top-0 h-full w-[80px] bg-dark-3 dark:bg-dark-3 z-50 flex flex-col items-center justify-between rounded-r-3xl overflow-hidden;
+    }
+
+    .main-content {
+      @apply ml-[80px] pt-0 pb-8 px-6;
+    }
+  }
+
+  /* Desktop (1024px+) */
+  @media (min-width: 1024px) {
+    .sidebar {
+      @apply fixed left-0 top-0 h-full w-[80px] bg-dark-3 dark:bg-dark-3 z-50 flex flex-col items-center justify-between rounded-r-3xl overflow-hidden;
+    }
+
+    .main-content {
+      @apply ml-[80px] pt-0 pb-8 px-8;
+      max-width: calc(100% - 80px);
+    }
+  }
+
+  .invoice-card {
+    @apply bg-white dark:bg-dark-3 rounded-lg px-6 py-4 flex items-center gap-4 cursor-pointer
+           border border-transparent hover:border-purple transition-all duration-200 shadow-sm;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-bold capitalize;
+  }
+
+  .status-paid {
+    @apply text-[#33D69F] bg-[rgba(51,214,159,0.06)];
+  }
+
+  .status-pending {
+    @apply text-[#FF8F00] bg-[rgba(255,143,0,0.06)];
+  }
+
+  .status-draft {
+    @apply text-dark-5 dark:text-light-2 bg-[rgba(55,59,83,0.06)] dark:bg-[rgba(223,227,250,0.06)];
+  }
+
+  .btn-primary {
+    @apply bg-purple hover:bg-purple-hover text-white font-bold rounded-full px-6 h-12 flex items-center justify-center transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-light-2 dark:bg-dark-4 hover:bg-light-2 dark:hover:bg-light-2 text-light-4 dark:text-white font-bold rounded-full px-6 h-12 flex items-center justify-center transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply bg-[#EC5757] hover:bg-[#FF9797] text-white font-bold rounded-full px-6 h-12 flex items-center justify-center transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-dark {
+    @apply bg-dark-4 dark:bg-dark-5 hover:bg-dark-5 dark:hover:bg-dark-4 text-light-2 font-bold rounded-full px-6 h-12 flex items-center justify-center transition-colors duration-200 cursor-pointer;
+  }
+
+  .form-label {
+    @apply text-xs font-medium text-light-4 dark:text-light-2 mb-2 block;
+  }
+
+  .form-input {
+    @apply w-full bg-white dark:bg-dark-4 border border-light-2 dark:border-dark-4 rounded-lg px-5 py-4
+           text-dark-1 dark:text-white font-bold text-sm outline-none
+           focus:border-purple dark:focus:border-purple transition-colors duration-200
+           hover:border-purple dark:hover:border-purple cursor-pointer;
+  }
+
+  .form-input-error {
+    @apply border-[#EC5757] dark:border-[#EC5757];
+  }
+
+  .overlay {
+    @apply fixed inset-0 bg-black/50 z-40;
+  }
+
+  .drawer {
+    @apply fixed left-0 top-0 h-full bg-white dark:bg-dark-2 z-50 overflow-y-auto shadow-2xl;
+    width: min(616px, 100%);
+    padding: 56px 56px 32px;
+  }
+
+  @media (max-width: 768px) {
+    .drawer {
+      @apply top-[72px];
+      padding: 32px 24px;
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-light-2 dark:bg-dark-5 rounded-full;
+  }
+}
