@@ -9,7 +9,11 @@ const PORT = process.env.PORT || 5000;
 const DB_FILE = path.join(__dirname, '../data/invoices.json');
 
 // Middleware
-app.use(cors());
+app.use(app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type'],
+})););
 app.use(express.json());
 
 // Ensure data directory exists
